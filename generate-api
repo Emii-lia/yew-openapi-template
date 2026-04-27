@@ -1,0 +1,10 @@
+#!/bin/bash
+
+openapi-generator-cli generate \
+  -i $1 \
+  -g rust \
+  -o src/openapi \
+  --skip-validate-spec && \
+rm -rf src/models && \
+cp -r src/openapi/src/models src/ && \
+rm -rf src/openapi
